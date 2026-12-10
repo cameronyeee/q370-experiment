@@ -240,6 +240,23 @@ function sendToSheet() {
   fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ rows: rows }) });
 }
 
+// score shown at the end, just for curious participants
+function scoreText() {
+  var rows = jsPsych.data.get().filter({ task: "test" }).values();
+  function pct(f) {
+    var g = rows.filter(f);
+    var c = g.filter(function (r) { return r.correct == 1; }).length;
+    return c + " out of " + g.length + " (" + Math.round(100 * c / g.length) + "%)";
+  }
+  return "<h3>Your results</h3>" +
+    "<p>Overall: " + pct(function (r) { return true; }) + "</p>" +
+    "<p>Real photos: " + pct(function (r) { return r.imageType === "real"; }) + "</p>" +
+    "<p>AI images: " + pct(function (r) { return r.imageType === "ai"; }) + "</p>" +
+    "<p>3 seconds: " + pct(function (r) { return r.viewingTime === "3"; }) + "</p>" +
+    "<p>Unlimited time: " + pct(function (r) { return r.viewingTime === "unlimited"; }) + "</p>" +
+    "<p>Please don't tell other people which images were AI until they have done it.</p>";
+}
+
 function downloadCSV() {
   var blob = new Blob([makeCSV()], { type: "text/csv" });
   var link = document.createElement("a");
@@ -312,6 +329,7 @@ var endScreen = {
       "<h2>Thank you!</h2>" +
       "<p>You are done. Thanks for participating.</p>" +
       "<p>Your results were sent automatically, so you can close this page.</p>" +
+      scoreText() +
       '<p>The download is optional: <button class="jspsych-btn" id="download-btn" onclick="downloadCSV()">Download data</button></p>' +
       "<p>Or copy the data below:</p>" +
       '<textarea id="csv-box" readonly rows="12">' + makeCSV() + "</textarea>" +
