@@ -158,9 +158,9 @@ var practiceFeedback = {
   stimulus: function () {
     var last = jsPsych.data.get().last(1).values()[0];
     if (last.correct === 1) {
-      return '<p class="feedback good">Correct!</p>';
+      return '<p class="feedback good" style="display:flex; align-items:center; justify-content:center; height:55vh; margin:0; line-height:1.3; font-size:32px;">Correct!</p>';
     } else {
-      return '<p class="feedback bad">Incorrect. That image was ' + (last.imageType === "real" ? "Real" : "AI") + '.</p>';
+      return '<p class="feedback bad" style="display:flex; align-items:center; justify-content:center; height:55vh; margin:0; line-height:1.3; font-size:32px;">Incorrect. That image was ' + (last.imageType === "real" ? "Real" : "AI") + '.</p>';
     }
   },
   choices: [],
