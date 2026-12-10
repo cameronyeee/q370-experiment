@@ -266,6 +266,7 @@ var instructions = makeInstructions(
   "<p>You will see images one at a time. Some are <b>real photos</b> and some are <b>AI-generated</b>.</p>" +
   "<p>For each image, tap <b>Real</b> or <b>AI</b>.</p>" +
   "<p>There are 2 parts. " + partText + "</p>" +
+  "<p>Take your time and look closely at the details in each image so you can decide as accurately as possible.</p>" +
   "<p>First you will do 4 practice trials, and you will get feedback on those.</p>"
 );
 
