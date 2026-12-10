@@ -31,6 +31,9 @@ var practiceImages = [
 ];
 var maskImage = "images/mask.png";
 
+// Google Sheet that collects the results (Apps Script web app)
+var SHEET_URL = "https://script.google.com/macros/s/AKfycbwKmm9KGqs7jze1KKc82NH19NcRzgo-cSLjNF-pfsdGCwOK7jHHlfxV-nSPE96ggC09/exec";
+
 // ---------- TIMING ----------
 var fixationTime = 500;   // ms
 var shortViewTime = 3000; // ms the image is shown in the 3 s trials
@@ -215,6 +218,28 @@ function csvFileName() {
   return "q370_" + id + ".csv";
 }
 
+// send the 48 test rows (same as the CSV) to the Google Sheet, only once
+var sentToSheet = false;
+function sendToSheet() {
+  if (sentToSheet) return;
+  sentToSheet = true;
+  var rows = jsPsych.data.get().filter({ task: "test" }).values().map(function (r) {
+    return {
+      subject: r.subject,
+      imageType: r.imageType,
+      viewingTime: r.viewingTime,
+      RT: r.RT,
+      correct: r.correct,
+      block: r.block,
+      filename: r.filename.split("/").pop(),
+      response: r.response_label,
+      order: r.order,
+      list: r.list
+    };
+  });
+  fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ rows: rows }) });
+}
+
 function downloadCSV() {
   var blob = new Blob([makeCSV()], { type: "text/csv" });
   var link = document.createElement("a");
@@ -286,13 +311,15 @@ var endScreen = {
     return '<div class="instructions">' +
       "<h2>Thank you!</h2>" +
       "<p>You are done. Thanks for participating.</p>" +
-      '<p><button class="jspsych-btn" id="download-btn" onclick="downloadCSV()">Download data</button></p>' +
+      "<p>Your results were sent automatically, so you can close this page.</p>" +
+      '<p>The download is optional: <button class="jspsych-btn" id="download-btn" onclick="downloadCSV()">Download data</button></p>' +
       "<p>Or copy the data below:</p>" +
       '<textarea id="csv-box" readonly rows="12">' + makeCSV() + "</textarea>" +
       "</div>";
   },
   choices: [],
-  data: { task: "end" }
+  data: { task: "end" },
+  on_load: sendToSheet
 };
 
 var timeline = [];
