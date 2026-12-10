@@ -253,8 +253,7 @@ function scoreText() {
     "<p>Real photos: " + pct(function (r) { return r.imageType === "real"; }) + "</p>" +
     "<p>AI images: " + pct(function (r) { return r.imageType === "ai"; }) + "</p>" +
     "<p>3 seconds: " + pct(function (r) { return r.viewingTime === "3"; }) + "</p>" +
-    "<p>Unlimited time: " + pct(function (r) { return r.viewingTime === "unlimited"; }) + "</p>" +
-    "<p>Please don't tell other people which images were AI until they have done it.</p>";
+    "<p>Unlimited time: " + pct(function (r) { return r.viewingTime === "unlimited"; }) + "</p>";
 }
 
 function downloadCSV() {
