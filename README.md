@@ -35,7 +35,7 @@ Two orders, which also decide the image list:
 - **Order A (list 1):** Part 1 = 3 s, Part 2 = unlimited. Images 1-12 of each type are in the 3 s block, 13-24 in the unlimited block.
 - **Order B (list 2):** Part 1 = unlimited, Part 2 = 3 s. Images 13-24 of each type are in the 3 s block, 1-12 in the unlimited block.
 
-To choose the order, add `?order=A` or `?order=B` to the link, e.g. `https://yourname.github.io/q370_experiment/?order=A`. If there is no `?order=`, it is picked at random. Trial order inside each block is random.
+To choose the order, add `?order=A` or `?order=B` to the link, e.g. `https://cameronyeee.github.io/q370-experiment/?order=A`. If there is no `?order=`, it is picked at random. Trial order inside each block is random.
 
 So that each order gets about the same number of people, send half the participants the `?order=A` link and half the `?order=B` link.
 
@@ -62,7 +62,7 @@ The final images are Cameron's picks from the candidate sets (one real option R0
 - **Neutral file names:** the 48 test images are `img_01.jpg` ... `img_48.jpg` and the 4 practice images are `p_01.jpg` ... `p_04.jpg`. The 48 test images were put in slot order (slot 01 real, slot 01 AI, slot 02 real, ...), shuffled with seed 370 (Python `random.Random(370).shuffle`), and then numbered in that order. The 4 practice images were shuffled the same way with seed 370. So the number in the file name does not say if it is real or AI, and it is not the slot number. `stimulus_log.csv` says which slot each file is and if it is real or AI. In `experiment.js` the two lists (`realImages`, `aiImages`) are in slot order, so the first 12 of each list are still the list 1 set.
 - **AI images (24 test + 2 practice):** all from the **Synthbuster** dataset (Bammey 2023). The AI images now come from several generators. Test images by generator: Midjourney v5: 12, Firefly: 7, SD 1.4: 2, SDXL: 1, DALL·E 2: 2. Practice AI images: Midjourney v5 (P2), SD 1.4 (P1). Each AI image was made from a text description (prompt) of a photo. The generator, Synthbuster id and prompt for each one are in `stimulus_log.csv`.
 - **Real photos (24 test + 2 practice):** from **Wikimedia Commons** (CC BY, CC BY-SA or CC0). 18 of the 24 test photos, and both practice photos, are new picks (R1 or R2) that replace the old photo (R0). The other 6 test photos are the old ones. The photographer, link and license for each one are listed below and in `stimulus_log.csv`.
-- **Processing:** every image was center-cropped to the same shape as its pair (3:2 landscape or 2:3 portrait), resized to 1024 px on the long side, saved as JPG (quality 85), and all metadata was removed. The candidate images were processed the same way as the old ones (checked: same size, same JPG settings, no metadata). Nothing was filtered, watermarked or edited otherwise. The originals are in `/workspace/q370_stimuli_originals/`.
+- **Processing:** every image was center-cropped to the same shape as its pair (3:2 landscape or 2:3 portrait), resized to 1024 px on the long side, saved as JPG (quality 85), and all metadata was removed. To make the images load faster on phones, every image was later resized again to 800 px on the long side (800×533 landscape or 533×800 portrait) with Lanczos resampling, saved as progressive JPG (quality 82), and metadata was stripped again. Real and AI images were processed identically, so each pair is still exactly the same size. The candidate images were processed the same way as the old ones (checked: same size, same JPG settings, no metadata). Nothing was filtered, watermarked or edited otherwise. The originals are in `/workspace/q370_stimuli_originals/`.
 
 ### To swap an image later
 Find the file in `stimulus_log.csv` to see its slot and type. Put the new JPG in `images/` with the same neutral name, then fix its row in `stimulus_log.csv`. If a file moves between the real and AI lists in `experiment.js`, change the lists at the top (the code knows real vs. ai from which list the file is in, not from the name).
@@ -152,7 +152,7 @@ Then open http://localhost:8000 in your browser. (Opening `index.html` by double
 4. Drag in `index.html`, `experiment.js`, `style.css`, and the `images` folder. (You don't need `analysis.R`, `data/`, or `make_placeholders.py` for the website, but it's fine to include them.) Click **Commit changes**.
 5. Go to the repo's **Settings** tab -> **Pages** (left menu).
 6. Under **Build and deployment**, set Source to **Deploy from a branch**, Branch to **main**, folder **/ (root)**. Click **Save**.
-7. Wait a minute or two, then refresh the Pages settings. It will show your link, like `https://yourusername.github.io/q370_experiment/`.
+7. Wait a minute or two, then refresh the Pages settings. It will show your link, like `https://cameronyeee.github.io/q370-experiment/`.
 8. Open the link on your phone and do a full run to check it. Use `?order=A` / `?order=B` at the end of the link to set the order.
 
 If you change something later, upload the new file the same way (it replaces the old one). The site updates in a minute or two.
