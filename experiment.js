@@ -258,11 +258,14 @@ var subjectId = {
   }
 };
 
+// part order depends on the counterbalancing order
+var partText = (order === "A") ? "In part 1, each image is shown for 3 seconds. In part 2, each image stays until you answer." : "In part 1, each image stays until you answer. In part 2, each image is shown for 3 seconds.";
+
 var instructions = makeInstructions(
   "<h2>Instructions</h2>" +
   "<p>You will see images one at a time. Some are <b>real photos</b> and some are <b>AI-generated</b>.</p>" +
-  "<p>For each image, tap <b>Real</b> or <b>AI</b>. On a laptop you can also press <b>F</b> for Real or <b>J</b> for AI.</p>" +
-  "<p>There are two parts. In one part each image is only shown for 3 seconds. In the other part the image stays until you answer.</p>" +
+  "<p>For each image, tap <b>Real</b> or <b>AI</b>.</p>" +
+  "<p>There are 2 parts. " + partText + "</p>" +
   "<p>First you will do 4 practice trials, and you will get feedback on those.</p>"
 );
 
