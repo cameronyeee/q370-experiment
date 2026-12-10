@@ -1,0 +1,86 @@
+/* page */
+body {
+  background-color: #ffffff;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* text screens */
+.instructions {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 16px;
+  font-size: 20px;
+  line-height: 1.4;
+  text-align: left;
+}
+.instructions h2 {
+  text-align: center;
+}
+
+/* fixation cross */
+.fixation {
+  font-size: 60px;
+  line-height: min(55vh, 450px);
+  height: min(55vh, 450px);
+}
+
+/* image area: fixed size so nothing moves when the image is replaced by the mask */
+.stim-box {
+  position: relative;
+  width: min(92vw, 600px);
+  height: min(55vh, 450px);
+  margin: 10px auto 0 auto;
+}
+.stim-box img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.stim-mask {
+  visibility: hidden;
+}
+
+/* big Real / AI buttons */
+.jspsych-html-button-response-btngroup {
+  margin-top: 16px;
+}
+.choice-btn {
+  min-width: 140px;
+  min-height: 80px;
+  font-size: 30px;
+  padding: 10px 30px;
+  touch-action: manipulation;
+}
+
+/* practice feedback */
+.feedback {
+  font-size: 32px;
+  line-height: min(55vh, 450px);
+  height: min(55vh, 450px);
+}
+.feedback.good { color: green; }
+.feedback.bad { color: red; }
+
+/* participant ID box */
+#jspsych-survey-text-preamble { font-size: 22px; }
+#jspsych-survey-text-0 input { font-size: 22px; max-width: 80vw; }
+#jspsych-survey-text-next { font-size: 22px; padding: 10px 24px; }
+
+/* end screen */
+#csv-box {
+  width: 95%;
+  max-width: 600px;
+  font-family: monospace;
+  font-size: 12px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+#download-btn {
+  font-size: 22px;
+  padding: 10px 24px;
+}
